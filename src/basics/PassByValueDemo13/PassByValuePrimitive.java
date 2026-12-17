@@ -1,6 +1,6 @@
 package basics.PassByValueDemo13;
 
-public class PassByValue {
+public class PassByValuePrimitive {
 
 	public static void changePrimitive(int aCopy) {
 		System.out.println("Before value in changePrimitive : " + aCopy);
