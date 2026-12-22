@@ -15,11 +15,11 @@ public class TypePromotion {
 //		b = 67;
 //		System.out.println(b);  // int to Long - Promotion Not Possible
 
-//		a = null;				// null cannot assign to Primitive
+//		a = null;		// null cannot assign to Primitive
 		a = 0;
 		a = 0l;
 
-		b = null; // null can be assigned to Wrapper class of Primitive
+		b = null;       // null can be assigned to Wrapper class of Primitive
 
 		System.out.println(b);
 		

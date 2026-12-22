@@ -11,7 +11,7 @@ public class createImmutableClass {
 }
 
  final class Employee {
-	final String pancardNumber;
+	final private String pancardNumber;
 
 	public Employee(String pancardNumber) {
 		this.pancardNumber = pancardNumber;

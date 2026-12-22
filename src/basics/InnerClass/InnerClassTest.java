@@ -8,7 +8,7 @@ public class InnerClassTest {
         Movie outerMovie = new Movie();
         outerMovie.movieName = "Spiderman";
         outerMovie.cost = 150;
-        outerMovie.cast = "Hanuman";
+        outerMovie.cast = "Pradeep";
         System.out.println(outerMovie);
 
         // Using the Movie class defined inside InnerClassTest
@@ -34,6 +34,7 @@ class Movie {
 	int cost;
 	String movieName;
 	String cast;
+
 	@Override
 	public String toString() {
 		return "Movie [cost=" + cost + ", movieName=" + movieName + ", cast=" + cast + "]";

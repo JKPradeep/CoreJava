@@ -9,7 +9,8 @@ package basics.variablesDemo3;
  */
 public class Variables_Final {
 
-	final static String SCHOOLNAME = "SriChaitanya"; // final : Capital letters and can't assign any other value
+	final static String SCHOOLNAME = "SriChaitanya";
+	// final : Capital letters and can't assign any other value
 
 	static String CollegeName = "Narayana";
 

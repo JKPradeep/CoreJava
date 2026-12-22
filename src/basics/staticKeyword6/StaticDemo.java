@@ -33,7 +33,7 @@ public class StaticDemo {
 		
 		System.out.println(StaticDemo.a);   // className.varName
 		
-		StaticDemo.display();				 // className.method()
+		StaticDemo.display();				// className.method()
 	}
 
 }
