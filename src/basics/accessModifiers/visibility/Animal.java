@@ -7,6 +7,10 @@ public class Animal {
 		System.out.println("Parent - AnimalC Show !!!");
 	}
 
+	protected void play()
+	{
+		System.out.println("Parent - AnimalC Play !!!");
+	}
 
 //	private void display()
 //	{

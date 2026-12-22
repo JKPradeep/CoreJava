@@ -7,6 +7,7 @@ public class AppTest {
 
 		Animal a = new Dog();
 		a.show();
+		a.play();
 
 //		a.display();
 
