@@ -20,17 +20,10 @@ public class Basics {
 //		DataTypes : Type varName = varValue;
 //		Primitive 
 		int a = 20;
-		
 		long g = 40l;
-		
-		
 		float r = 5.99f;
-
 		double d = 89.9;
-
-		
 		char c = 'g';
-		
 		boolean f = true;
 
 		
@@ -67,7 +60,7 @@ public class Basics {
 		// returns True
 
 		
-		Integer i1 =10;
+		Integer i1 = 10;
 		int m = -300;
 		int n = -300;
 
@@ -102,20 +95,20 @@ public class Basics {
 		int h = 3;
 
 		switch (h) {
-		case 0:
-			System.out.println("Case 0 Printing");
-			break;
-		case 1:
-			System.out.println("Case 1 Printing");
-			break;
-		case 2:
-			System.out.println("Case 2 Printing");
-			break;
-		case 3:
-			System.out.println("Case 3 Printing");
-			break;
-		default:
-			System.out.println("Default case Printing");
+			case 0:
+				System.out.println("Case 0 Printing");
+				break;
+			case 1:
+				System.out.println("Case 1 Printing");
+				break;
+			case 2:
+				System.out.println("Case 2 Printing");
+				break;
+			case 3:
+				System.out.println("Case 3 Printing");
+				break;
+			default:
+				System.out.println("Default case Printing");
 		}
 
 //		Loops :
