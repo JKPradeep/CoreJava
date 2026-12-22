@@ -7,4 +7,10 @@ public class Animal {
 		System.out.println("Parent - AnimalC Show !!!");
 	}
 
+
+//	private void display()
+//	{
+//		System.out.println("Parent - AnimalC Display !!!");
+//	}
+
 }
