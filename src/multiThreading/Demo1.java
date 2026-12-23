@@ -18,9 +18,8 @@ public class Demo1 {
 		MyThread t = new MyThread();
 
 		t.start();                  
-//		t.run(); // should not use
-		
-//		t.start();       // java.lang.IllegalThreadStateException - After Starting a Thread, if we start again
+//		t.run(); 	// should not use
+//		t.start();  // java.lang.IllegalThreadStateException - After Starting a Thread, if we start again
 
 		for (int i = 8000; i < 9000; i++) {
 			System.out.println("Main Thread " + i);

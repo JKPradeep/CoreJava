@@ -11,9 +11,7 @@ class Task1 extends Thread {
 		for (int i = 1; i < 51; i++) {
 			System.out.println("TASK1 : " + i);
 		}
-
 	}
-
 }
 
 class Task2 extends Thread {
@@ -23,7 +21,6 @@ class Task2 extends Thread {
 			System.out.println("TASK2 : " + i);
 		}
 	}
-
 }
 
 class Task3 implements Runnable {
@@ -35,7 +32,6 @@ class Task3 implements Runnable {
 			System.out.println("TASK3 : " + i);
 		}
 	}
-
 }
 
 public class AllTasksMain {
@@ -68,5 +64,4 @@ public class AllTasksMain {
 		System.out.println(timeTaken);
 
 	}
-
 }

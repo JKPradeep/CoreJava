@@ -21,7 +21,5 @@ public class Demo3 {
 		// Changing main Thread Name
 		Thread.currentThread().setName("pkThread");
 		System.out.println(Thread.currentThread().getName()); // pkThread
-
-//		System.out.println(10/0);
 	}
 }

@@ -2,7 +2,6 @@ package multiThreading;
 
 class MyThread5 extends Thread {
 	public void run() {
-
 		for (int i = 0; i < 10; i++) {
 			System.out.println("Child Thread " + i);
 		}
@@ -26,7 +25,6 @@ public class Demo5 {
 		}
 	}
 }
-
 
 // Some OS it may not work - Need to get Patch
 
