@@ -6,8 +6,6 @@ public class Student {
 	
 	private String sName;
 
-	
-	
 	public int getsId() {
 		return sId;
 	}
@@ -28,8 +26,5 @@ public class Student {
 	public String toString() {
 		return "Student [sId=" + sId + ", sName=" + sName + "]";
 	}
-	
-	
-	
-	
+
 }

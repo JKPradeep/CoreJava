@@ -19,7 +19,7 @@ public class NumberFormatExcptn {
 			System.out.println("inside catch block");
 		}
 		
-		System.out.println("eNDED");
+		System.out.println("ENDED");
 		
 
 	}

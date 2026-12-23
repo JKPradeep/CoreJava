@@ -1,42 +1,114 @@
 package java8Programs;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.TreeSet;
 
 public class Compare {
 
-    static void main() {
+    static void main(String[] args) {
+        Emp emp1 = new Emp(1, 1000, "Pradeep");
+        Emp emp2 = new Emp(2, 2000, "Kasi");
+        Emp emp3 = new Emp(3, 2000, "Jalla");
 
-        Emp e1 = new Emp(1, 1000, "Pradeep");
-        Emp e2 = new Emp(2, 2000, "Kasi");
-        Emp e3 = new Emp(3, 2000, "Jalla");
+        List<Emp> employees = new ArrayList<>();
+        employees.add(emp1);
+        employees.add(emp2);
+        employees.add(emp3);
 
-        TreeSet<Emp> tComparable = new TreeSet<>();
-        tComparable.add(e1);
-        tComparable.add(e2);
-        tComparable.add(e3);
-        System.out.println(tComparable);
+        // TreeSet uses Emp's natural ordering, defined by Comparable.
+        TreeSet<Emp> employeesByNaturalOrder = new TreeSet<>();
+//        employeesByNaturalOrder.add(emp1);
+//        employeesByNaturalOrder.add(emp2);
+//        employeesByNaturalOrder.add(emp3);
+        employeesByNaturalOrder.addAll(employees);
+        System.out.println("TreeSet using Comparable: " + employeesByNaturalOrder);
 
-        TreeSet<Emp> tComparator = new TreeSet<Emp>(new MyComparator());
-        tComparator.add(e1);
-        tComparator.add(e2);
-        tComparator.add(e3);
-        System.out.println(tComparator);
+        // TreeSet uses MyComparator to sort employees by salary, then name.
+        TreeSet<Emp> employeesByComparator = new TreeSet<>(new MyComparator());
+        employeesByComparator.addAll(employees);
+        System.out.println("TreeSet using MyComparator: " + employeesByComparator);
 
+        // Stream sorted with a separate Comparator implementation.
+        List<Emp> employeesSortedByComparator = employees.stream()
+                .sorted(new MyComparator())
+                .toList();
+        System.out.println("Stream sorted using MyComparator: " + employeesSortedByComparator);
 
-        Stu s1 = new Stu(1, 1000, "Pradeep");
-        Stu s2 = new Stu(2, 2000, "Kasi");
-        Stu s3 = new Stu(3, 2000, "Jalla");
-        TreeSet<Stu> tConstructor = new TreeSet<>(Comparator.comparingInt(Stu::getSalary).thenComparing(Stu::getName));
-        tConstructor.add(s1);
-        tConstructor.add(s2);
-        tConstructor.add(s3);
-        System.out.println(tConstructor);
+        // Stream sorted with a lambda expression.
+        List<Emp> employeesSortedByLambda = employees.stream()
+                .sorted((first, second) -> {
+                    int salaryComparison =
+                            Integer.compare(first.getSalary(), second.getSalary());
 
+                    if (salaryComparison != 0) {
+                        return salaryComparison;
+                    }
+
+                    return first.getName().compareTo(second.getName());
+                })
+                .toList();
+
+        List<Emp> employeesSortedByLambda1 = employees.stream()
+                .sorted((em1, em2) -> em1.getSalary() > em2.getSalary() ? 1
+                                        : em1.getSalary() < em2.getSalary() ? -1
+                                        : em1.getName().compareTo(em2.getName()))
+                .toList();
+        System.out.println("Stream sorted using a lambda: " + employeesSortedByLambda);
+
+        // Stream sorted with Comparator factory methods and method references.
+        List<Emp> employeesSortedByMethodReference = employees.stream()
+                .sorted(Comparator.comparingInt(Emp::getSalary)
+                        .thenComparing(Emp::getName))
+                .toList();
+        System.out.println("Stream sorted using method references: "
+                + employeesSortedByMethodReference);
+
+        // The same comparator logic written with lambda expressions.
+        List<Emp> employeesSortedByComparatorLambda = employees.stream()
+                .sorted(Comparator.comparingInt((Emp employee) -> employee.getSalary())
+                        .thenComparing((Emp employee) -> employee.getName()))
+                .toList();
+        System.out.println("Stream sorted using comparator lambdas: "
+                + employeesSortedByComparatorLambda);
+
+        Stu student1 = new Stu(1, 1000, "Pradeep");
+        Stu student2 = new Stu(2, 2000, "Kasi");
+        Stu student3 = new Stu(3, 2000, "Jalla");
+
+        // A comparator can be supplied directly when constructing a TreeSet.
+        TreeSet<Stu> studentsBySalaryAndName = new TreeSet<>(
+                Comparator.comparingInt(Stu::getSalary)
+                        .thenComparing(Stu::getName));
+
+        studentsBySalaryAndName.add(student1);
+        studentsBySalaryAndName.add(student2);
+        studentsBySalaryAndName.add(student3);
+
+        System.out.println("Students sorted by salary and name: "
+                + studentsBySalaryAndName);
     }
 }
 
-class MyComparator implements Comparator {
+/**
+ * Sorts employees by salary in ascending order, then by name in ascending order.
+ */
+class MyComparator implements Comparator<Emp> {
+
+    @Override
+    public int compare(Emp first, Emp second) {
+        int salaryComparison = Integer.compare(first.getSalary(), second.getSalary());
+
+        if (salaryComparison != 0) {
+            return salaryComparison;
+        }
+
+        return first.getName().compareTo(second.getName());
+    }
+}
+
+class MyComparator1 implements Comparator {
 
     @Override
     public int compare(Object o1, Object o2) {
@@ -49,19 +121,25 @@ class MyComparator implements Comparator {
     }
 }
 
-class Emp implements Comparable<Emp> {
 
+class Emp implements Comparable<Emp> {
     private int id;
     private int salary;
     private String name;
+
+    /**
+     * Natural ordering: salary descending.
+     * Employees with the same salary compare as equal in this ordering.
+     */
+    @Override
+    public int compareTo(Emp other) {
+        return Integer.compare(other.salary, this.salary);
+    }
 
     public Emp(int id, int salary, String name) {
         this.id = id;
         this.salary = salary;
         this.name = name;
-    }
-
-    public Emp() {
     }
 
     public int getId() {
@@ -90,12 +168,11 @@ class Emp implements Comparable<Emp> {
 
     @Override
     public String toString() {
-        return "Emp{" + "id=" + id + ", salary=" + salary + ", name='" + name + '\'' + '}';
-    }
-
-    @Override
-    public int compareTo(Emp o) {
-        return -Integer.compare(this.salary, o.salary);
+        return "Emp{" +
+                "id=" + id +
+                ", salary=" + salary +
+                ", name='" + name + '\'' +
+                '}';
     }
 }
 
@@ -104,6 +181,12 @@ class Stu {
     private int salary;
     private String name;
 
+    public Stu(int id, int salary, String name) {
+        this.id = id;
+        this.salary = salary;
+        this.name = name;
+    }
+
     public int getId() {
         return id;
     }
@@ -128,14 +211,12 @@ class Stu {
         this.name = name;
     }
 
-    public Stu(int id, int salary, String name) {
-        this.id = id;
-        this.salary = salary;
-        this.name = name;
-    }
-
     @Override
     public String toString() {
-        return "Stu{" + "id=" + id + ", salary=" + salary + ", name='" + name + '\'' + '}';
+        return "Stu{" +
+                "id=" + id +
+                ", salary=" + salary +
+                ", name='" + name + '\'' +
+                '}';
     }
 }

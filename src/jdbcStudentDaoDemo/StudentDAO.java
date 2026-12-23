@@ -13,7 +13,6 @@ public class StudentDAO {
 	Connection con = null;
 
 	public void connect() throws SQLException {
-
 		con = DriverManager.getConnection(url, username, password);
 	}
 
@@ -26,10 +25,8 @@ public class StudentDAO {
 		String name = rs.getString("sName");
 
 		Student s = new Student();
-
 		s.setsId(studentId);
 		s.setsName(name);
-
 		return s;
 	}
 

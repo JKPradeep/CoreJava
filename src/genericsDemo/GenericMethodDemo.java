@@ -11,5 +11,4 @@ public class GenericMethodDemo {
 		t.genericDisplay(40.55);
 
 	}
-
 }

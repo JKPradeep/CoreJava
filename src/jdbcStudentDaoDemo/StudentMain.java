@@ -7,7 +7,6 @@ public class StudentMain {
 	public static void main(String[] args) throws SQLException {
 		// TODO Auto-generated method stub
 
-		
 		StudentDAO dao = new StudentDAO();
 		
 		//connection
@@ -22,7 +21,5 @@ public class StudentMain {
 		s2.setsId(15);
 		s2.setsName("Jaya");
 		dao.addStudent(s2);
-		
 	}
-
 }

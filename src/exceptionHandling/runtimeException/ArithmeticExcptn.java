@@ -19,10 +19,7 @@ public class ArithmeticExcptn {
 			e.printStackTrace();	
 		} 
 		
-		
 
-
-		
 		int d = 8;
 		int e = 9;
 		int f = d + e;

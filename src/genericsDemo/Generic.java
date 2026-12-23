@@ -25,18 +25,11 @@ public class Generic {
 		stdList.add(s2);
 		stdList.add(null);           // Null insertion is Possible
 //		stdList.add("Jalla");
-		
-			
-		for (Student s :  stdList)
-		{
-			if(s != null)
-			{
+
+		for (Student s :  stdList) {
+			if(s != null) {
 				System.out.println(s);
 			}
 		}
-		
-		
-		
 	}
-
 }

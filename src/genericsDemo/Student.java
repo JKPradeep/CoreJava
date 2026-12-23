@@ -8,8 +8,6 @@ public class Student {
 	
 	private double mobileNo;
 
-	
-	
 	public int getId() {
 		return id;
 	}
@@ -38,6 +36,5 @@ public class Student {
 	public String toString() {
 		return "Student [id=" + id + ", name=" + name + ", mobileNo=" + mobileNo + "]";
 	}
-	
 	
 }

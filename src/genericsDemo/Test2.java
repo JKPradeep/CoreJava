@@ -32,8 +32,5 @@ public class Test2<T, U> {
 	public String toString() {
 		return "HashCodeTest2 [obj1=" + obj1 + ", obj2=" + obj2 + "]";
 	}
-	
-	
-	
-	
+
 }
