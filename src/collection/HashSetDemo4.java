@@ -13,8 +13,6 @@ public class HashSetDemo4 {
 		s.add(101);
 		s.add(34);
 		s.add(430);
-		
-		
 		System.out.println(s);
 	}
 

@@ -44,5 +44,4 @@ public class CollectionDemo1 {
 		System.out.println(t); // [10, 30, 40, 120]
 
 	}
-
 }

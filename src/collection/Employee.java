@@ -8,8 +8,6 @@ public class Employee {
 
 	private int salary;
 
-	
-	
 	public Employee() {
 		super();
 	}
@@ -49,7 +47,5 @@ public class Employee {
 	public String toString() {
 		return name;
 	}
-	
-	
 
 }
