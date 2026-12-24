@@ -62,6 +62,5 @@ public class AllTasksMain {
 
 		long timeTaken = ChronoUnit.NANOS.between(istart, iend);
 		System.out.println(timeTaken);
-
 	}
 }
