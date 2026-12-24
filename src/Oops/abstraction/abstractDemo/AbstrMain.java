@@ -9,7 +9,5 @@ public class AbstrMain {
 		c.read();
 		c.display();
 		c.show();
-
 	}
-
 }
